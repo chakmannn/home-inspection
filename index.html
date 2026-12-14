@@ -459,6 +459,37 @@
         opacity: 1;
       }
 
+      /* Arabic header nav: strictly show all 5 section links with no horizontal scrolling */
+      html[lang='ar'] .header-nav {
+        overflow: visible;
+        -webkit-overflow-scrolling: auto;
+        margin-inline: -0.35rem;
+        width: calc(100% + 0.7rem);
+      }
+
+      html[lang='ar'] .nav-list {
+        min-width: 0;
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.1rem;
+      }
+
+      html[lang='ar'] .nav-item {
+        flex: 1 1 auto;
+      }
+
+      html[lang='ar'] .nav-link {
+        font-size: clamp(0.67rem, 3.05vw, 0.84rem);
+        padding: 0.46rem clamp(0.2rem, 1.15vw, 0.55rem);
+        border-radius: 8px;
+      }
+
+      html[lang='ar'] .nav-link::after {
+        left: 12%;
+        right: 12%;
+      }
+
       /* ======================================================================
          2. Hero Section (Full-Size Photo + 40% Overlay + Centered Title & CTAs)
          ====================================================================== */
@@ -819,7 +850,8 @@
         line-height: 1.7;
       }
 
-      /* Whole-section graceful reveal triggered once 20% of the section is in view.
+      /* Whole-section graceful reveal triggered once 20% of the section is in view
+         (10% for #who-we-are and #contact).
          Animating `> .container` keeps the section box & tinted backgrounds anchored
          so the 20% threshold is measured against the true layout box. Using
          `animation-fill-mode: backwards` releases transforms once complete so card
@@ -994,17 +1026,21 @@
          5. Our Services Section (All 9 Dental Services with Distinct Icons)
          ====================================================================== */
       .services-grid {
+        --services-gap: 0.75rem;
         display: grid;
-        grid-template-columns: 1fr;
-        gap: 1.15rem;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--services-gap);
       }
 
       .service-card {
         display: flex;
         flex-direction: column;
-        align-items: flex-start;
-        gap: 0.85rem;
-        padding: 1.6rem 1.5rem;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 0.65rem;
+        min-width: 0;
+        padding: 1.05rem 0.75rem;
         background-color: var(--surface-white);
         border: 1px solid var(--border-soft);
         border-radius: var(--radius-md);
@@ -1015,6 +1051,13 @@
           border-color 0.3s var(--ease-ui);
       }
 
+      .service-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        width: 100%;
+        max-width: calc((100% - var(--services-gap)) / 2);
+        justify-self: center;
+      }
+
       .service-card:hover {
         transform: translateY(-4px);
         border-color: var(--border-medium);
@@ -1022,9 +1065,10 @@
       }
 
       .service-icon-wrap {
-        width: 54px;
-        height: 54px;
-        border-radius: 15px;
+        width: 46px;
+        height: 46px;
+        flex: 0 0 46px;
+        border-radius: 13px;
         background-color: var(--surface-tint);
         color: var(--blue-primary);
         display: flex;
@@ -1038,8 +1082,8 @@
       }
 
       .service-icon-wrap svg {
-        width: 28px;
-        height: 28px;
+        width: 24px;
+        height: 24px;
       }
 
       .service-card:hover .service-icon-wrap {
@@ -1050,16 +1094,11 @@
       }
 
       .service-title {
-        font-size: 1.08rem;
+        font-size: 0.9rem;
         font-weight: 700;
         color: var(--text-heading);
-        line-height: 1.3;
-      }
-
-      .service-desc {
-        font-size: 0.9rem;
-        color: var(--text-muted);
-        line-height: 1.64;
+        line-height: 1.35;
+        min-width: 0;
       }
 
       /* ======================================================================
@@ -2133,10 +2172,43 @@
           padding-inline: 1.5rem;
         }
 
+        html[lang='ar'] .header-nav {
+          margin-inline: 0;
+          width: 100%;
+        }
+
         .hero-cta-group {
           flex-direction: row;
           max-width: none;
           width: auto;
+        }
+
+        .services-grid {
+          --services-gap: 1rem;
+        }
+
+        .service-card {
+          flex-direction: row;
+          justify-content: flex-start;
+          text-align: start;
+          gap: 0.85rem;
+          padding: 1.05rem 1.15rem;
+        }
+
+        .service-icon-wrap {
+          width: 48px;
+          height: 48px;
+          flex-basis: 48px;
+          border-radius: 14px;
+        }
+
+        .service-icon-wrap svg {
+          width: 25px;
+          height: 25px;
+        }
+
+        .service-title {
+          font-size: 0.98rem;
         }
 
         .case-card {
@@ -2201,9 +2273,45 @@
           padding: 0.56rem 0.85rem;
         }
 
+        html[lang='ar'] .nav-list {
+          flex-wrap: nowrap;
+          gap: 0.35rem;
+        }
+
+        html[lang='ar'] .nav-link {
+          font-size: 0.88rem;
+          padding: 0.56rem 0.85rem;
+          border-radius: 10px;
+        }
+
+        html[lang='ar'] .nav-link::after {
+          left: 16%;
+          right: 16%;
+        }
+
         .services-grid {
-          grid-template-columns: repeat(2, 1fr);
-          gap: 1.25rem;
+          --services-gap: 1.25rem;
+        }
+
+        .service-card {
+          gap: 1rem;
+          padding: 1.15rem 1.35rem;
+        }
+
+        .service-icon-wrap {
+          width: 54px;
+          height: 54px;
+          flex-basis: 54px;
+          border-radius: 15px;
+        }
+
+        .service-icon-wrap svg {
+          width: 28px;
+          height: 28px;
+        }
+
+        .service-title {
+          font-size: 1.06rem;
         }
 
         .case-card {
@@ -2300,6 +2408,11 @@
           padding-block: 0.62rem;
         }
 
+        html[lang='ar'] .nav-link {
+          font-size: 0.92rem;
+          padding-block: 0.62rem;
+        }
+
         .hero-section {
           min-height: clamp(540px, 78vh, 760px);
           padding-block: 5.5rem 7.2rem;
@@ -2378,12 +2491,15 @@
         }
 
         .services-grid {
-          grid-template-columns: repeat(3, 1fr);
-          gap: 1.4rem;
+          --services-gap: 1.4rem;
         }
 
         .service-card {
-          padding: 1.85rem 1.7rem;
+          padding: 1.35rem 1.65rem;
+        }
+
+        .service-title {
+          font-size: 1.1rem;
         }
 
         .carousel-btn {
@@ -2947,9 +3063,6 @@
                   </svg>
                 </div>
                 <h3 class="service-title" data-i18n="srvOrthoTitle">تقويم الأسنان</h3>
-                <p class="service-desc" data-i18n="srvOrthoDesc">
-                  أنظمة التقويم المعدني والخزفي والتقويم الشفاف لتنظيم اصطفاف الأسنان وتصحيح الإطباق بانسيابية ودقة.
-                </p>
               </article>
 
               <!-- 2. Dental Veneers -->
@@ -2962,9 +3075,6 @@
                   </svg>
                 </div>
                 <h3 class="service-title" data-i18n="srvVeneersTitle">قشور الأسنان</h3>
-                <p class="service-desc" data-i18n="srvVeneersDesc">
-                  عدسات خزفية فائقة الرقة بدرجات لونية طبيعية لتحسين شكل الأسنان وإغلاق الفراغات البسيطة بإشراقة متوازنة.
-                </p>
               </article>
 
               <!-- 3. Cosmetic Dentistry -->
@@ -2977,9 +3087,6 @@
                   </svg>
                 </div>
                 <h3 class="service-title" data-i18n="srvCosmeticTitle">تجميل الأسنان</h3>
-                <p class="service-desc" data-i18n="srvCosmeticDesc">
-                  تصميم رقمي متكامل للابتسامة يراعي تناسق الملامح وشفافية المينا الطبيعية لنتائج أنيقة غير متكلفة.
-                </p>
               </article>
 
               <!-- 4. Root Canal Treatment -->
@@ -2992,9 +3099,6 @@
                   </svg>
                 </div>
                 <h3 class="service-title" data-i18n="srvRootCanalTitle">علاج العصب</h3>
-                <p class="service-desc" data-i18n="srvRootCanalDesc">
-                  علاج دقيق ولطيف لقنوات الجذور باستخدام التقنيات الحديثة لإزالة الألم والحفاظ على السن الطبيعي لأطول فترة.
-                </p>
               </article>
 
               <!-- 5. Cosmetic Fillings -->
@@ -3008,9 +3112,6 @@
                   </svg>
                 </div>
                 <h3 class="service-title" data-i18n="srvFillingsTitle">الحشوات التجميلية</h3>
-                <p class="service-desc" data-i18n="srvFillingsDesc">
-                  حشوات عالية الجودة بلون السن الطبيعي لترميم التسوس والكسور الطفيفة بسلاسة تامة دون أي أثر مرئي.
-                </p>
               </article>
 
               <!-- 6. Dental Implants -->
@@ -3024,9 +3125,6 @@
                   </svg>
                 </div>
                 <h3 class="service-title" data-i18n="srvImplantsTitle">زراعة الأسنان</h3>
-                <p class="service-desc" data-i18n="srvImplantsDesc">
-                  غرسات تيتانيوم معتمدة مع تيجان خزفية مصممة بدقة لتعويض الأسنان المفقودة بمظهر ووظيفة مطابقة للطبيعي.
-                </p>
               </article>
 
               <!-- 7. Gum Treatment -->
@@ -3039,9 +3137,6 @@
                   </svg>
                 </div>
                 <h3 class="service-title" data-i18n="srvGumTitle">علاج اللثة</h3>
-                <p class="service-desc" data-i18n="srvGumDesc">
-                  رعاية متخصصة لأمراض اللثة وتوريدها وتجميل خطها لاستعادة صحة الأنسجة وتخفيف الحساسية وإبراز الابتسامة.
-                </p>
               </article>
 
               <!-- 8. General Dentistry -->
@@ -3053,9 +3148,6 @@
                   </svg>
                 </div>
                 <h3 class="service-title" data-i18n="srvGeneralTitle">طب الأسنان العام</h3>
-                <p class="service-desc" data-i18n="srvGeneralDesc">
-                  فحوصات شاملة وأشعة رقمية وتنظيف احترافي للجير وخطط وقائية متكاملة لصحة أسنان جميع أفراد الأسرة.
-                </p>
               </article>
 
               <!-- 9. Teeth Whitening -->
@@ -3071,9 +3163,6 @@
                   </svg>
                 </div>
                 <h3 class="service-title" data-i18n="srvWhiteningTitle">تبييض الأسنان</h3>
-                <p class="service-desc" data-i18n="srvWhiteningDesc">
-                  جلسات تبييض آمنة بإشراف الطبيب لإزالة تصبغات القهوة والشاي بفعالية عالية وحساسية منخفضة جداً.
-                </p>
               </article>
             </div>
           </div>
@@ -4052,6 +4141,10 @@
 
         const STORAGE_KEY = 'clinic_template_lang_v2';
         const REVEAL_THRESHOLD = 0.2;
+        const SECTION_REVEAL_THRESHOLDS = {
+          'who-we-are': 0.1,
+          contact: 0.1,
+        };
         const REVEAL_IO_THRESHOLDS = [0.05, 0.1, 0.15, 0.2];
 
         const TRANSLATIONS = {
@@ -4111,40 +4204,14 @@
               'From routine preventive visits to refined aesthetic enhancements, every treatment plan uses modern sterilization and digital imaging.',
 
             srvOrthoTitle: 'Orthodontics',
-            srvOrthoDesc:
-              'Fixed metal, ceramic, and discreet clear aligner systems designed to gently straighten teeth and harmonize jaw bite.',
-
             srvVeneersTitle: 'Dental Veneers',
-            srvVeneersDesc:
-              'Ultra-thin, custom-shaded porcelain lenses crafted to refine tooth shape, close small gaps, and brighten your smile naturally.',
-
             srvCosmeticTitle: 'Cosmetic Dentistry',
-            srvCosmeticDesc:
-              'Digital smile design combining balanced proportions, subtle contour refinement, and natural enamel translucency.',
-
             srvRootCanalTitle: 'Root Canal Treatment',
-            srvRootCanalDesc:
-              'Gentle, precision endodontic therapy that relieves discomfort cleanly while preserving your natural tooth structure.',
-
             srvFillingsTitle: 'Cosmetic Fillings',
-            srvFillingsDesc:
-              'Durable tooth-colored composite restorations layered seamlessly to repair cavities or minor chips without visible marks.',
-
             srvImplantsTitle: 'Dental Implants',
-            srvImplantsDesc:
-              'Biocompatible titanium implants paired with custom ceramic crowns that look, feel, and function like natural teeth.',
-
             srvGumTitle: 'Gum Treatment',
-            srvGumDesc:
-              'Targeted periodontal care and soft-tissue contouring to restore gum health, ease sensitivity, and frame your smile evenly.',
-
             srvGeneralTitle: 'General Dentistry',
-            srvGeneralDesc:
-              'Thorough checkups, digital X-rays, ultrasonic scaling, and preventive plans for healthy smiles across every age.',
-
             srvWhiteningTitle: 'Teeth Whitening',
-            srvWhiteningDesc:
-              'Safe, dentist-supervised in-clinic brightening designed to lift stubborn coffee and tea stains with minimal sensitivity.',
 
             casesEyebrow: 'Before & After',
             casesTitle: 'Smile Transformations',
@@ -4337,40 +4404,14 @@
               'من الفحوصات الدورية الوقائية إلى أدق الإجراءات التجميلية، نطبق أعلى معايير التعقيم والتصوير الرقمي الحديث.',
 
             srvOrthoTitle: 'تقويم الأسنان',
-            srvOrthoDesc:
-              'أنظمة التقويم المعدني والخزفي والتقويم الشفاف لتنظيم اصطفاف الأسنان وتصحيح الإطباق بانسيابية ودقة.',
-
             srvVeneersTitle: 'قشور الأسنان',
-            srvVeneersDesc:
-              'عدسات خزفية فائقة الرقة بدرجات لونية طبيعية لتحسين شكل الأسنان وإغلاق الفراغات البسيطة بإشراقة متوازنة.',
-
             srvCosmeticTitle: 'تجميل الأسنان',
-            srvCosmeticDesc:
-              'تصميم رقمي متكامل للابتسامة يراعي تناسق الملامح وشفافية المينا الطبيعية لنتائج أنيقة غير متكلفة.',
-
             srvRootCanalTitle: 'علاج العصب',
-            srvRootCanalDesc:
-              'علاج دقيق ولطيف لقنوات الجذور باستخدام التقنيات الحديثة لإزالة الألم والحفاظ على السن الطبيعي لأطول فترة.',
-
             srvFillingsTitle: 'الحشوات التجميلية',
-            srvFillingsDesc:
-              'حشوات عالية الجودة بلون السن الطبيعي لترميم التسوس والكسور الطفيفة بسلاسة تامة دون أي أثر مرئي.',
-
             srvImplantsTitle: 'زراعة الأسنان',
-            srvImplantsDesc:
-              'غرسات تيتانيوم معتمدة مع تيجان خزفية مصممة بدقة لتعويض الأسنان المفقودة بمظهر ووظيفة مطابقة للطبيعي.',
-
             srvGumTitle: 'علاج اللثة',
-            srvGumDesc:
-              'رعاية متخصصة لأمراض اللثة وتوريدها وتجميل خطها لاستعادة صحة الأنسجة وتخفيف الحساسية وإبراز الابتسامة.',
-
             srvGeneralTitle: 'طب الأسنان العام',
-            srvGeneralDesc:
-              'فحوصات شاملة وأشعة رقمية وتنظيف احترافي للجير وخطط وقائية متكاملة لصحة أسنان جميع أفراد الأسرة.',
-
             srvWhiteningTitle: 'تبييض الأسنان',
-            srvWhiteningDesc:
-              'جلسات تبييض آمنة بإشراف الطبيب لإزالة تصبغات القهوة والشاي بفعالية عالية وحساسية منخفضة جداً.',
 
             casesEyebrow: 'قبل وبعد',
             casesTitle: 'تحولات الابتسامة',
@@ -4535,13 +4576,20 @@
           return top;
         }
 
-        function getRequiredRevealRatio(sectionHeight, viewportHeight) {
-          if (sectionHeight <= 0 || viewportHeight <= 0) return REVEAL_THRESHOLD;
-          // On very short viewports where a tall stacked section cannot fit 20%
-          // inside the viewport at once, cap below the max possible ratio so it
-          // can never stay stuck hidden.
+        function getSectionRevealThreshold(sectionId) {
+          return Object.prototype.hasOwnProperty.call(SECTION_REVEAL_THRESHOLDS, sectionId)
+            ? SECTION_REVEAL_THRESHOLDS[sectionId]
+            : REVEAL_THRESHOLD;
+        }
+
+        function getRequiredRevealRatio(sectionId, sectionHeight, viewportHeight) {
+          const baseThreshold = getSectionRevealThreshold(sectionId);
+          if (sectionHeight <= 0 || viewportHeight <= 0) return baseThreshold;
+          // On very short viewports where a tall stacked section cannot fit its
+          // target ratio inside the viewport at once, cap below the max possible
+          // ratio so it can never stay stuck hidden.
           const maxPossibleRatio = viewportHeight / sectionHeight;
-          return Math.min(REVEAL_THRESHOLD, maxPossibleRatio * 0.85);
+          return Math.min(baseThreshold, maxPossibleRatio * 0.85);
         }
 
         let cachedRtlScrollType = null;
@@ -4807,6 +4855,9 @@
             }
 
             requestAnimationFrame(function () {
+              if (headerNav && currentLang === 'ar') {
+                headerNav.scrollLeft = 0;
+              }
               measureLayout();
               updateScrollSpy();
               checkReveals();
@@ -4847,6 +4898,7 @@
 
           function centerActiveNavItem(sectionId) {
             if (!headerNav || !sectionId || activeScrollAnimId !== null) return;
+            if (currentLang === 'ar') return;
             if (headerNav.scrollWidth <= headerNav.clientWidth + 4) return;
             const link = headerNav.querySelector('.nav-link[data-section-link="' + sectionId + '"]');
             if (link && typeof link.scrollIntoView === 'function') {
@@ -5007,7 +5059,7 @@
             if (matchedId) applyActiveNav(matchedId);
           }
 
-          /* 5. 20%-Threshold Whole-Section Reveal + Direct-DOM Review Counters */
+          /* 5. Whole-Section Reveal (20% default; 10% for Who We Are & Contact) + Review Counters */
           function startReviewCounters() {
             if (countersStarted) return;
             countersStarted = true;
@@ -5081,7 +5133,7 @@
               const sec = items[i];
               if (revealed[sec.id] || sec.height <= 0) continue;
               const visiblePx = Math.max(0, Math.min(sec.bottom, viewBottom) - Math.max(sec.top, viewTop));
-              const requiredRatio = getRequiredRevealRatio(sec.height, metrics.viewportHeight);
+              const requiredRatio = getRequiredRevealRatio(sec.id, sec.height, metrics.viewportHeight);
               if (visiblePx / sec.height >= requiredRatio) {
                 revealElement(sec.el);
               }
@@ -5101,7 +5153,7 @@
                     return;
                   }
                   const vh = (entry.rootBounds && entry.rootBounds.height) || window.innerHeight;
-                  const requiredRatio = getRequiredRevealRatio(entry.boundingClientRect.height, vh);
+                  const requiredRatio = getRequiredRevealRatio(target.id, entry.boundingClientRect.height, vh);
                   if (entry.intersectionRatio >= requiredRatio) {
                     revealElement(target);
                     if (revealObserver) revealObserver.unobserve(target);
@@ -5338,6 +5390,7 @@
 
           if (typeof ResizeObserver !== 'undefined') {
             const layoutRo = new ResizeObserver(onResize);
+            if (header) layoutRo.observe(header);
             if (mainEl) layoutRo.observe(mainEl);
             layoutRo.observe(document.body);
           }
