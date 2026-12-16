@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#093b69" />
     <meta
       name="description"
-      content="طب الأسنان التجميلي والعلاجي وتقويم الأسنان ورعاية الأسرة الحديثة في أجواء هادئة ومريحة مع خدمة ثنائية اللغة بالعربية والإنجليزية."
+      content="طب الأسنان التجميلي والعلاجي وتقويم الأسنان ورعاية الأسرة الحديثة في أجواء هادئة ومريحة"
     />
     <title>عيادتك | لطب الأسنان</title>
     <link
@@ -36,10 +36,16 @@
         href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400..800&display=swap"
       />
       <style>
+        .hero-bg-image,
+        .hero-eyebrow,
+        .hero-title,
+        .hero-subtitle,
+        .hero-cta-group,
         .reveal-section:not(.is-visible) > .container,
         .reveal-section:not(.is-visible) .reveal-item {
           opacity: 1 !important;
           transform: none !important;
+          animation: none !important;
         }
       </style>
     </noscript>
@@ -500,7 +506,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        background-color: var(--blue-deep);
+        background: radial-gradient(circle at 50% 42%, #0e4f8a 0%, #093b69 65%, #062849 100%);
         overflow: hidden;
         padding-block: 4.5rem 6rem;
       }
@@ -512,8 +518,17 @@
         height: 100%;
         object-fit: cover;
         object-position: center 45%;
+        opacity: 1;
         transform: scale(1.015);
-        animation: heroPhotoSettle 1.15s var(--ease-calm) both;
+      }
+
+      .hero-bg-image:not(.is-ready) {
+        opacity: 0;
+        transform: scale(1.065);
+      }
+
+      .hero-bg-image.is-ready {
+        animation: heroPhotoReveal 1.35s var(--ease-calm) backwards;
       }
 
       /* 40% dark-sapphire overlay for strong white-text readability */
@@ -533,7 +548,6 @@
         max-width: 780px;
         margin-inline: auto;
         color: var(--surface-white);
-        animation: heroFadeUp 0.85s var(--ease-calm) both;
       }
 
       .hero-eyebrow {
@@ -543,6 +557,7 @@
         text-transform: uppercase;
         color: #dff1ff;
         margin-bottom: 0.9rem;
+        animation: heroFadeUp 0.8s var(--ease-calm) 0.1s both;
       }
 
       html[lang='ar'] .hero-eyebrow {
@@ -560,6 +575,7 @@
         text-shadow: 0 6px 28px rgba(6, 27, 50, 0.28);
         margin-bottom: 1.1rem;
         text-wrap: balance;
+        animation: heroFadeUp 0.95s var(--ease-calm) 0.2s both;
       }
 
       html[lang='ar'] .hero-title {
@@ -576,6 +592,7 @@
         max-width: 590px;
         margin-bottom: 2rem;
         text-shadow: 0 2px 14px rgba(6, 27, 50, 0.22);
+        animation: heroFadeUp 0.9s var(--ease-calm) 0.34s both;
       }
 
       .hero-cta-group {
@@ -586,6 +603,7 @@
         gap: 0.8rem;
         width: 100%;
         max-width: 340px;
+        animation: heroFadeUp 0.85s var(--ease-calm) 0.48s both;
       }
 
       .btn {
@@ -647,7 +665,7 @@
       @keyframes heroFadeUp {
         from {
           opacity: 0;
-          transform: translate3d(0, 24px, 0);
+          transform: translate3d(0, 22px, 0);
         }
         to {
           opacity: 1;
@@ -655,11 +673,13 @@
         }
       }
 
-      @keyframes heroPhotoSettle {
+      @keyframes heroPhotoReveal {
         from {
-          transform: scale(1.055);
+          opacity: 0;
+          transform: scale(1.065);
         }
         to {
+          opacity: 1;
           transform: scale(1.015);
         }
       }
@@ -2570,7 +2590,18 @@
 
       @media (prefers-reduced-motion: reduce) {
         .hero-bg-image,
-        .hero-content,
+        .hero-bg-image:not(.is-ready),
+        .hero-bg-image.is-ready {
+          animation: none;
+          transition: none;
+          opacity: 1;
+          transform: scale(1.015);
+        }
+
+        .hero-eyebrow,
+        .hero-title,
+        .hero-subtitle,
+        .hero-cta-group,
         .reveal-section:not(.is-visible) > .container,
         .reveal-section.is-visible > .container,
         .reveal-section:not(.is-visible) .reveal-item,
@@ -2853,7 +2884,7 @@
             height="810"
             class="hero-bg-image"
             loading="eager"
-            decoding="sync"
+            decoding="async"
             fetchpriority="high"
           />
           <div class="hero-overlay" aria-hidden="true"></div>
@@ -5453,6 +5484,30 @@
             img.src = EMBEDDED_MEDIA[key];
           }
         });
+
+        // Wait for the hero image bitmap to decode so its fade + settle starts cleanly on frame 1
+        const heroImg = document.querySelector('.hero-bg-image');
+        if (heroImg) {
+          let heroRevealed = false;
+          const revealHero = function () {
+            if (heroRevealed) return;
+            heroRevealed = true;
+            requestAnimationFrame(function () {
+              heroImg.classList.add('is-ready');
+            });
+          };
+
+          if (typeof heroImg.decode === 'function') {
+            heroImg.decode().then(revealHero, revealHero);
+          } else if (heroImg.complete && heroImg.naturalWidth > 1) {
+            revealHero();
+          } else {
+            heroImg.addEventListener('load', revealHero, { once: true });
+            heroImg.addEventListener('error', revealHero, { once: true });
+          }
+
+          window.setTimeout(revealHero, 1200);
+        }
       })();
     </script>
   </body>
